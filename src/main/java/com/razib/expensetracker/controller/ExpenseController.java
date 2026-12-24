@@ -82,8 +82,6 @@ public class ExpenseController {
         );
     }
 
-
-
     // Create expense
     @Operation(
         summary = "Create a new expense",
