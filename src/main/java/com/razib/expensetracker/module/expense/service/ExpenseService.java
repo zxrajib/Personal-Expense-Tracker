@@ -1,4 +1,4 @@
-package com.razib.expensetracker.service;
+package com.razib.expensetracker.module.expense.service;
 
 import java.util.List;
 import java.util.Set;
@@ -12,12 +12,12 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 
-import com.razib.expensetracker.entity.Expense;
 import com.razib.expensetracker.exception.ResourceNotFoundException;
-import com.razib.expensetracker.dto.response.ExpenseResponse;
-import com.razib.expensetracker.dto.response.PageResponse;
-import com.razib.expensetracker.dto.request.ExpenseRequest;
-import com.razib.expensetracker.repository.ExpenseRepository;
+import com.razib.expensetracker.module.expense.dto.request.ExpenseRequest;
+import com.razib.expensetracker.module.expense.dto.response.ExpenseResponse;
+import com.razib.expensetracker.module.expense.dto.response.PageResponse;
+import com.razib.expensetracker.module.expense.entity.Expense;
+import com.razib.expensetracker.module.expense.repository.ExpenseRepository;
 
 import lombok.RequiredArgsConstructor;
 

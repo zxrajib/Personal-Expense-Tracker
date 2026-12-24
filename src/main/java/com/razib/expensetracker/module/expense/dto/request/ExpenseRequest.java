@@ -1,4 +1,4 @@
-package com.razib.expensetracker.dto.request;
+package com.razib.expensetracker.module.expense.dto.request;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;

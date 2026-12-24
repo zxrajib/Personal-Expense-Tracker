@@ -1,4 +1,4 @@
-package com.razib.expensetracker.dto.response;
+package com.razib.expensetracker.module.expense.dto.response;
 
 import java.util.Map;
 

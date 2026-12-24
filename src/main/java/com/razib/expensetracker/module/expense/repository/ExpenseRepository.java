@@ -1,4 +1,4 @@
-package com.razib.expensetracker.repository;
+package com.razib.expensetracker.module.expense.repository;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -6,10 +6,10 @@ import java.util.List;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.razib.expensetracker.module.expense.entity.Expense;
+
 import org.springframework.data.domain.Pageable;
-
-
-import com.razib.expensetracker.entity.Expense;
 
 public interface ExpenseRepository
         extends JpaRepository<Expense, Long> {

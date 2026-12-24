@@ -1,14 +1,14 @@
-package com.razib.expensetracker.controller;
+package com.razib.expensetracker.module.expense.controller;
 
 import java.util.List;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
-import com.razib.expensetracker.dto.response.ExpenseResponse;
-import com.razib.expensetracker.dto.response.PageResponse;
-import com.razib.expensetracker.dto.request.ExpenseRequest;
-import com.razib.expensetracker.service.ExpenseService;
+import com.razib.expensetracker.module.expense.dto.request.ExpenseRequest;
+import com.razib.expensetracker.module.expense.dto.response.ExpenseResponse;
+import com.razib.expensetracker.module.expense.dto.response.PageResponse;
+import com.razib.expensetracker.module.expense.service.ExpenseService;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;

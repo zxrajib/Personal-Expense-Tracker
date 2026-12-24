@@ -1,4 +1,4 @@
-package com.razib.expensetracker.entity;
+package com.razib.expensetracker.module.expense.entity;
 
 import java.math.BigDecimal;
 import java.time.Instant;

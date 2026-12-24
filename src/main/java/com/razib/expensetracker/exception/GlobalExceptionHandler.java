@@ -1,8 +1,5 @@
 package com.razib.expensetracker.exception;
 
-import com.razib.expensetracker.dto.response.ErrorResponse;
-import com.razib.expensetracker.dto.response.ValidationErrorResponse;
-
 import jakarta.servlet.http.HttpServletRequest;
 
 import java.util.LinkedHashMap;
@@ -15,6 +12,9 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+
+import com.razib.expensetracker.module.expense.dto.response.ErrorResponse;
+import com.razib.expensetracker.module.expense.dto.response.ValidationErrorResponse;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
