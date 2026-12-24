@@ -19,15 +19,23 @@ import com.razib.expensetracker.dto.response.PageResponse;
 import com.razib.expensetracker.dto.request.ExpenseRequest;
 import com.razib.expensetracker.repository.ExpenseRepository;
 
+import lombok.RequiredArgsConstructor;
+
 @Service
+@RequiredArgsConstructor
 public class ExpenseService {
 
     private final ExpenseRepository expenseRepository;
 
-    // Constructor Dependency Injection
-    public ExpenseService(ExpenseRepository expenseRepository) {
-        this.expenseRepository = expenseRepository;
-    }
+    private static final Set<String> ALLOWED_SORT_FIELDS = Set.of(
+        "id",
+        "title",
+        "amount",
+        "category",
+        "expenseDate",
+        "createdAt",
+        "updatedAt"
+    );
 
     // Create expense
     public ExpenseResponse createExpense(ExpenseRequest request) {
@@ -39,9 +47,7 @@ public class ExpenseService {
             request.getExpenseDate()
         );
 
-        Expense savedExpense = expenseRepository.save(expense);
-
-        return toResponse(savedExpense);
+        return toResponse(expenseRepository.save(expense));
     }
 
     // Get all expenses or search
@@ -55,10 +61,12 @@ public class ExpenseService {
 
         } else {
 
+            String keyword = search.trim();
+
             expenses = expenseRepository
                 .findByTitleContainingIgnoreCaseOrCategoryContainingIgnoreCase(
-                    search.trim(),
-                    search.trim()
+                    keyword,
+                    keyword
                 );
         }
 
@@ -70,9 +78,7 @@ public class ExpenseService {
     // Get expense by ID
     public ExpenseResponse getExpenseById(Long id) {
 
-        Expense expense = findExpense(id);
-
-        return toResponse(expense);
+        return toResponse(findExpense(id));
     }
 
     // Update expense
@@ -88,9 +94,7 @@ public class ExpenseService {
         expense.setCategory(request.getCategory());
         expense.setExpenseDate(request.getExpenseDate());
 
-        Expense updatedExpense = expenseRepository.save(expense);
-
-        return toResponse(updatedExpense);
+        return toResponse(expenseRepository.save(expense));
     }
 
     // Delete expense
@@ -101,7 +105,7 @@ public class ExpenseService {
         expenseRepository.delete(expense);
     }
 
-    // NEW: Pagination, sorting and searching
+    // Pagination, sorting and searching
     public PageResponse<ExpenseResponse> getPaginatedExpenses(
         String search,
         int page,
@@ -110,56 +114,18 @@ public class ExpenseService {
         String direction
     ) {
 
-        // Validate pagination parameters
-        if (page < 0 || size < 1 || size > 100) {
+        validatePagination(page, size, sortBy, direction);
 
-            throw new ResponseStatusException(
-                HttpStatus.BAD_REQUEST,
-                "Invalid page or size"
-            );
-        }
-
-        // Allowed sorting fields
-        Set<String> allowedFields = Set.of(
-            "id",
-            "title",
-            "amount",
-            "category",
-            "expenseDate",
-            "createdAt",
-            "updatedAt"
-        );
-
-        if (!allowedFields.contains(sortBy)) {
-
-            throw new ResponseStatusException(
-                HttpStatus.BAD_REQUEST,
-                "Invalid sorting field"
-            );
-        }
-
-        // Validate sorting direction
-        if (!direction.equalsIgnoreCase("asc")
-            && !direction.equalsIgnoreCase("desc")) {
-
-            throw new ResponseStatusException(
-                HttpStatus.BAD_REQUEST,
-                "Direction must be asc or desc"
-            );
-        }
-
-        // Create sorting configuration
         Sort sort = Sort.by(
             Sort.Direction.fromString(direction),
             sortBy
         );
 
         // Maintain stable sorting
-        if (!sortBy.equals("id")) {
+        if (!"id".equals(sortBy)) {
             sort = sort.and(Sort.by("id"));
         }
 
-        // Create pagination configuration
         Pageable pageable = PageRequest.of(
             page,
             size,
@@ -168,26 +134,25 @@ public class ExpenseService {
 
         Page<Expense> expensePage;
 
-        // Search with pagination
         if (search == null || search.isBlank()) {
 
             expensePage = expenseRepository.findAll(pageable);
 
         } else {
 
+            String keyword = search.trim();
+
             expensePage = expenseRepository
                 .findByTitleContainingIgnoreCaseOrCategoryContainingIgnoreCase(
-                    search.trim(),
-                    search.trim(),
+                    keyword,
+                    keyword,
                     pageable
                 );
         }
 
-        // Convert Entity to DTO
         Page<ExpenseResponse> responsePage = expensePage
             .map(this::toResponse);
 
-        // Return pagination response
         return new PageResponse<>(
             responsePage.getContent(),
             responsePage.getNumber(),
@@ -197,6 +162,45 @@ public class ExpenseService {
             responsePage.isFirst(),
             responsePage.isLast()
         );
+    }
+
+    // Validate pagination parameters
+    private void validatePagination(
+        int page,
+        int size,
+        String sortBy,
+        String direction
+    ) {
+
+        if (page < 0) {
+            throw new ResponseStatusException(
+                HttpStatus.BAD_REQUEST,
+                "Page must be zero or greater"
+            );
+        }
+
+        if (size < 1 || size > 100) {
+            throw new ResponseStatusException(
+                HttpStatus.BAD_REQUEST,
+                "Size must be between 1 and 100"
+            );
+        }
+
+        if (sortBy == null || !ALLOWED_SORT_FIELDS.contains(sortBy)) {
+            throw new ResponseStatusException(
+                HttpStatus.BAD_REQUEST,
+                "Invalid sorting field"
+            );
+        }
+
+        if (!"asc".equalsIgnoreCase(direction)
+            && !"desc".equalsIgnoreCase(direction)) {
+
+            throw new ResponseStatusException(
+                HttpStatus.BAD_REQUEST,
+                "Direction must be asc or desc"
+            );
+        }
     }
 
     // Common method to find expense
