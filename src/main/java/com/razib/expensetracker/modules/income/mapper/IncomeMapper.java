@@ -16,7 +16,7 @@ public class IncomeMapper {
             income.getTitle(),
             income.getAmount(),
             income.getCategory().getId(),
-            income.getCategory().getName(),
+            income.getCategory().getName(),                         
             income.getIncomeDate(),
             income.getDescription(),
             income.getCreatedAt(),

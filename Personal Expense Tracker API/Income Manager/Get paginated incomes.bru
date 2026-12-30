@@ -1,0 +1,22 @@
+meta {
+  name: Get paginated incomes
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/incomes/page
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~search: 
+  ~categoryId: 
+  ~fromDate: 
+  ~toDate: 
+  ~page: 
+  ~size: 
+  ~sortBy: 
+  ~direction: 
+}

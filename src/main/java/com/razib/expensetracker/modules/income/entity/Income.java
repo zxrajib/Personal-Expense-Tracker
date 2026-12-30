@@ -1,25 +1,16 @@
+
 package com.razib.expensetracker.modules.income.entity;
 
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDate;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.ConstraintMode;
-import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.ForeignKey;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.PrePersist;
-import jakarta.persistence.PreUpdate;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
+
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+
 import com.razib.expensetracker.modules.category.entity.Category;
 
 @Entity
@@ -27,14 +18,15 @@ import com.razib.expensetracker.modules.category.entity.Category;
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Income {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+    private Long id;
 
     @Column(nullable = false, length = 100)
     private String title;
 
-    @Column(nullable = false, precision = 12, length = 100)
+    @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal amount;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
@@ -61,7 +53,27 @@ public class Income {
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
 
+
+    // Constructor
     public Income(
+        String title,
+        BigDecimal amount,
+        Category category,
+        LocalDate incomeDate,
+        String description
+    ) {
+        update(
+            title,
+            amount,
+            category,
+            incomeDate,
+            description
+        );
+    }
+
+
+    // Update Income
+    public void update(
         String title,
         BigDecimal amount,
         Category category,
@@ -75,14 +87,18 @@ public class Income {
         this.description = description;
     }
 
+
     @PrePersist
     protected void onCreate() {
+
         this.createdAt = Instant.now();
         this.updatedAt = this.createdAt;
     }
 
+
     @PreUpdate
     protected void onUpdate() {
+
         this.updatedAt = Instant.now();
     }
 }

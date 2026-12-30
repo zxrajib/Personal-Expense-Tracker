@@ -35,3 +35,11 @@ springdoc:
 
 server:
   port: 8080
+  address: ${SERVER_ADDRESS:127.0.0.1}
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+
+  finance:
+    owner-id: ${FINANCE_OWNER_ID:0}
