@@ -1,0 +1,19 @@
+meta {
+  name: Get paginated expenses
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/api/expenses/page
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~search: 
+  ~page: 
+  ~size: 
+  ~sortBy: 
+  ~direction: 
+}

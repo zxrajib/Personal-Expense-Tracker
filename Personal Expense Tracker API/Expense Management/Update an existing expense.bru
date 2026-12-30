@@ -1,0 +1,26 @@
+meta {
+  name: Update an existing expense
+  type: http
+  seq: 2
+}
+
+put {
+  url: {{baseUrl}}/api/expenses/:id
+  body: json
+  auth: inherit
+}
+
+params:path {
+  id: 
+}
+
+body:json {
+  {
+    "title": "",
+    "amount": "",
+    "category": "",
+    "categoryId": 0,
+    "expenseDate": "",
+    "categoryProvided": false
+  }
+}
